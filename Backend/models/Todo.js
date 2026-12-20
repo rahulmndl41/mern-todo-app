@@ -7,13 +7,27 @@ const todoSchema = new mongoose.Schema({
         trim: true
     },
 
-    completed: {
+    description: {
+        type: String,
+        default: ""
+    },
+
+    dueDate: {
+        type: Date,
+        default: null
+    },
+
+    isCompleted: {
         type: Boolean,
         default: false
+    },
+
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     }
-}, {
-    timestamps: true
-});
+}, { timestamps: true });
 
 const Todo = mongoose.model("Todo", todoSchema);
 

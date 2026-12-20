@@ -1,9 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  useNavigate,
-  useParams,
-  Link
-} from "react-router-dom";
+import { useNavigate, useParams, Link } from "react-router-dom";
 
 function EditTodo({ todos, onUpdate }) {
   const { id } = useParams();
@@ -11,12 +7,24 @@ function EditTodo({ todos, onUpdate }) {
 
   const todo = todos.find((item) => item._id === id);
 
-  const [title, setTitle] = useState("");
+  const [formData, setFormData] = useState({
+    title: "",
+    description: "",
+    dueDate: ""
+  });
+
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (todo) {
-      setTitle(todo.title);
+      setFormData({
+        title: todo.title || "",
+        description: todo.description || "",
+        dueDate: todo.dueDate
+          ? new Date(todo.dueDate).toISOString().split("T")[0]
+          : ""
+      });
     }
   }, [todo]);
 
@@ -24,7 +32,7 @@ function EditTodo({ todos, onUpdate }) {
     return (
       <div className="form-page">
         <div className="form-card">
-          <h2>Todo not found</h2>
+          <h2>Task not found</h2>
           <Link to="/">Back to Home</Link>
         </div>
       </div>
@@ -34,48 +42,77 @@ function EditTodo({ todos, onUpdate }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!title.trim()) {
-      setError("Task name cannot be empty");
+    if (!formData.title.trim()) {
+      setError("Task title cannot be empty.");
       return;
     }
 
-    const success = await onUpdate(id, title.trim());
+    setLoading(true);
+    setError("");
 
-    if (success) {
-      navigate("/");
+    try {
+      const success = await onUpdate(id, {
+        ...formData,
+        title: formData.title.trim()
+      });
+
+      if (success) {
+        navigate("/");
+      } else {
+        setError("Unable to update task.");
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="form-page">
       <div className="form-card">
-
         <Link to="/" className="back-link">
           ← Back to Home
         </Link>
 
         <h1>Edit Task</h1>
-        <p>Update your existing task.</p>
+        <p>Update your task details.</p>
 
         <form onSubmit={handleSubmit}>
-          <label>Task Name</label>
-
+          <label>Task Title</label>
           <input
             type="text"
-            value={title}
-            onChange={(e) => {
-              setTitle(e.target.value);
-              setError("");
-            }}
+            value={formData.title}
+            onChange={(e) =>
+              setFormData({ ...formData, title: e.target.value })
+            }
+            required
+          />
+
+          <label>Description</label>
+          <textarea
+            rows="4"
+            value={formData.description}
+            onChange={(e) =>
+              setFormData({ ...formData, description: e.target.value })
+            }
+          />
+
+          <label>Due Date</label>
+          <input
+            type="date"
+            value={formData.dueDate}
+            onChange={(e) =>
+              setFormData({ ...formData, dueDate: e.target.value })
+            }
           />
 
           {error && <p className="error">{error}</p>}
 
-          <button type="submit">
-            Update Task
+          <button type="submit" disabled={loading}>
+            {loading ? "Updating..." : "Update Task"}
           </button>
         </form>
-
       </div>
     </div>
   );

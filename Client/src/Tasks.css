@@ -1,0 +1,315 @@
+/* Main container */
+
+.tasks-container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+}
+
+
+/* Heading */
+
+.tasks-container h2 {
+    margin: 0 0 28px;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: left;
+    color: #0f172a;
+}
+
+
+/* Session information */
+
+.session-info {
+    padding: 18px;
+    margin-bottom: 24px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.session-info p {
+    margin: 7px 0;
+    font-size: 14px;
+    color: #475569;
+}
+
+.session-info button {
+    margin-top: 12px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 7px;
+    background: #475569;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* Add task form */
+
+.add-task-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.add-task-input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.add-task-input:focus,
+.edit-task-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+
+/* Buttons */
+
+.btn {
+    padding: 12px 19px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-add {
+    background: #2563eb;
+}
+
+.btn-add:hover {
+    background: #1d4ed8;
+}
+
+.btn-edit {
+    background: #16a34a;
+}
+
+.import-button {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+
+/* Task list */
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.todo-item:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+
+/* Task information */
+
+.todo-label,
+.todo-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.todo-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.todo-details p,
+.todo-info p {
+    margin: 8px 0;
+    color: #64748b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.todo-details small,
+.todo-info small {
+    display: block;
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.todo-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #2563eb;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.todo-item h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #1e293b;
+}
+
+
+/* Completed tasks */
+
+.completed {
+    text-decoration: line-through;
+    color: #94a3b8 !important;
+}
+
+
+/* Task actions */
+
+.todo-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.edit-button,
+.delete-button,
+.save-button,
+.cancel-button,
+.edit-btn,
+.delete-btn {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.edit-button,
+.save-button,
+.edit-btn {
+    background: #2563eb;
+}
+
+.edit-button:hover,
+.save-button:hover,
+.edit-btn:hover {
+    background: #1d4ed8;
+}
+
+.delete-button,
+.delete-btn {
+    background: #ef4444;
+}
+
+.delete-button:hover,
+.delete-btn:hover {
+    background: #dc2626;
+}
+
+.cancel-button {
+    background: #64748b;
+}
+
+
+/* Edit form */
+
+.edit-task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.edit-task-form input,
+.edit-task-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.edit-task-form textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+
+/* Empty state */
+
+.empty-message {
+    padding: 35px 20px;
+    text-align: center;
+    color: #94a3b8;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+}
+
+
+/* Loading and error messages */
+
+.tasks-container .error-message {
+    padding: 12px;
+    color: #b91c1c;
+    background: #fef2f2;
+    border-radius: 8px;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .tasks-container {
+        margin: 15px;
+        padding: 20px;
+    }
+    .tasks-container h2 {
+        font-size: 23px;
+    }
+    .add-task-form {
+        flex-direction: column;
+    }
+    .todo-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .todo-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
